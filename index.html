@@ -1,5 +1,648 @@
 <!DOCTYPE html>
 <html lang="cs">
-<head><title>Můj web</title></head>
-<body><h1>Web je připraven!</h1></body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Zmuda | All-in-One Digital & AI Expert</title>
+    <!-- Tailwind CSS pro moderní stylování -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonty a Ikony -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4',
+                            dark: '#0B0D17',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05050C;
+            overflow-x: hidden;
+        }
+        /* Efekty Aurora na pozadí */
+        .aurora-1 {
+            background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(60px);
+        }
+        .aurora-2 {
+            background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(80px);
+        }
+        .aurora-3 {
+            background: radial-gradient(circle, rgba(236,72,153,0.1) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(50px);
+        }
+        /* Skleněný efekt - Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            transform: translateY(-4px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Animace neonového záření */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+    </style>
+</head>
+<body class="text-white selection:bg-purple-500 selection:text-white">
+
+    <!-- Efektní pozadí (Aurora) -->
+    <div class="absolute top-0 left-1/4 w-[600px] h-[600px] aurora-1 -z-10 animate-pulse pointer-events-none"></div>
+    <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] aurora-2 -z-10 pointer-events-none"></div>
+    <div class="absolute bottom-1/4 left-1/3 w-[700px] h-[700px] aurora-3 -z-10 pointer-events-none"></div>
+
+    <!-- Navigační menu -->
+    <nav class="sticky top-0 z-50 glass border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center backdrop-blur-md">
+        <a href="#" class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">
+            DAVID ZMUDA
+        </a>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold text-gray-300">
+            <a href="#o-mne" class="hover:text-cyan-400 transition">O mně</a>
+            <a href="#sluzby" class="hover:text-purple-400 transition">Služby</a>
+            <a href="#lab" class="hover:text-pink-400 transition">AI Laboratoř & Hry</a>
+            <a href="#denik" class="hover:text-cyan-400 transition">Můj AI Pokrok</a>
+        </div>
+        <a href="#kontakt" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 transition shadow-lg shadow-purple-500/20">
+            Poptat projekt
+        </a>
+    </nav>
+
+    <!-- Úvodní sekce (Hero) -->
+    <header class="relative px-6 pt-20 pb-32 md:px-12 max-w-7xl mx-auto flex flex-col items-center text-center">
+        <span class="px-4 py-1.5 rounded-full glass text-xs font-semibold tracking-wider text-purple-300 border border-purple-500/30 mb-6 uppercase inline-flex items-center gap-2">
+            <span class="flex h-2 w-2 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+            </span>
+            Kreativita • Kód • Umělá inteligence
+        </span>
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight max-w-4xl">
+            Tvořím <span class="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent glow-text">aplikace, hry, weby</span> a kompletní digitální marketing
+        </h1>
+        <p class="mt-8 text-lg md:text-xl text-gray-400 max-w-2xl font-light leading-relaxed">
+            Pomáhám značkám i projektům vyrůst. Od programování interaktivních webů a her přes tvorbu videí a grafiky až po pokročilý AI marketing a SEO. Vše na jednom místě.
+        </p>
+        <div class="mt-12 flex flex-col sm:flex-row gap-4">
+            <a href="#sluzby" class="px-8 py-4 rounded-xl font-bold bg-white text-black hover:bg-gray-100 transition shadow-xl flex items-center justify-center gap-3">
+                Zobrazit služby <i class="fa-solid fa-arrow-down text-sm"></i>
+            </a>
+            <a href="#lab" class="px-8 py-4 rounded-xl font-bold glass text-white hover:bg-white/5 transition flex items-center justify-center gap-3">
+                Vyzkoušet AI hry <i class="fa-solid fa-gamepad text-sm text-pink-400"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Sekce o mně -->
+    <section id="o-mne" class="px-6 py-20 md:px-12 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 opacity-30 blur"></div>
+                <div class="relative glass rounded-2xl p-6 md:p-10 flex flex-col justify-center min-h-[400px]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-purple-500 to-cyan-400 flex items-center justify-center text-2xl font-bold shadow-lg">
+                            DZ
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold">David Zmuda</h3>
+                            <p class="text-sm text-cyan-400">Digital Specialist & AI Creator</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        Nejsem jenom kodér, markeťák nebo střihač. Jsem parťák pro tvůj digitální úspěch. Dokážu vzít tvůj nápad a proměnit ho v hotový, fungující produkt na internetu.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Díky aktivnímu zapojení AI do celého procesu dokážu věci, které dříve vyžadovaly celý tým lidí, zvládnout rychleji, efektivněji a za zlomek běžné ceny. Pojď se podívat, co pro tebe můžu udělat!
+                    </p>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Moje filozofie</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold">Jeden člověk. <br>Kompletní online servis.</h2>
+                <p class="text-gray-400">Nemusíš složitě shánět pět různých lidí na programování, design, střih, texty a reklamu. Všechny procesy propojuji dohromady tak, aby dávaly smysl a hlavně – přinášely výsledky.</p>
+                <div class="grid grid-cols-2 gap-4 pt-4">
+                    <div class="p-4 glass rounded-xl">
+                        <span class="block text-2xl font-extrabold text-purple-400">100%</span>
+                        <span class="text-xs text-gray-400 uppercase tracking-wider">Nasazení & Zaměření na výsledek</span>
+                    </div>
+                    <div class="p-4 glass rounded-xl">
+                        <span class="block text-2xl font-extrabold text-cyan-400">AI+</span>
+                        <span class="text-xs text-gray-400 uppercase tracking-wider">Využití nejmodernějších technologií</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekce Služby -->
+    <section id="sluzby" class="px-6 py-20 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-400">S čím ti pomohu</span>
+            <h2 class="text-4xl md:text-5xl font-extrabold mt-3">Kompletní digitální řešení na klíč</h2>
+            <p class="text-gray-400 mt-4">Pokryji celý tvůj digitální ekosystém od kódu až po propagaci.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Služba 1 -->
+            <div class="glass glass-hover p-8 rounded-2xl transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-code text-2xl text-purple-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Aplikace, hry & weby</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Kompletní vývoj od rychlých webových stránek až po interaktivní webové hry a uživatelské aplikace. Rychlé, responzivní a na míru tvým potřebám.
+                </p>
+            </div>
+            <!-- Služba 2 -->
+            <div class="glass glass-hover p-8 rounded-2xl transition">
+                <div class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-bullhorn text-2xl text-pink-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Komplexní marketing</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Příprava a správa reklamních kampaní (PPC, sociální sítě), které přilákají ty správné zákazníky a zvýší tvůj zisk. Datově a kreativně.
+                </p>
+            </div>
+            <!-- Služba 3 -->
+            <div class="glass glass-hover p-8 rounded-2xl transition">
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-video text-2xl text-cyan-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Video produkce & Střih</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Tvorba poutavých videí pro sociální sítě (TikTok, Reels, YouTube) i firemní prezentace. Od scénáře, přes natáčení až po profesionální postprodukci.
+                </p>
+            </div>
+            <!-- Služba 4 -->
+            <div class="glass glass-hover p-8 rounded-2xl transition">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-palette text-2xl text-blue-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Obrázky & Grafika</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Originální vizuální styl pro tvůj projekt, branding, ilustrace, příspěvky na sítě a jakákoli grafika s využitím pokročilých AI generátorů.
+                </p>
+            </div>
+            <!-- Služba 5 -->
+            <div class="glass glass-hover p-8 rounded-2xl transition">
+                <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-rectangle-ad text-2xl text-red-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Bannery & Kampaňová grafika</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Poutavé statické i animované bannery pro Google Ads, Sklik nebo sociální sítě, které zaujmou na první pohled a přimějí uživatele ke kliknutí.
+                </p>
+            </div>
+            <!-- Služba 6 -->
+            <div class="glass glass-hover p-8 rounded-2xl transition">
+                <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-magnifying-glass text-2xl text-green-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">SEO & Viditelnost</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Optimalizace tvého webu pro vyhledávače. Postarám se, aby tě lidé na internetu snadno našli a aby tvůj web stoupal na přední pozice v Google vyhledávání.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekce AI Laboratoř & Interaktivní hra -->
+    <section id="lab" class="px-6 py-20 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-pink-400">Hřiště & Experimenty</span>
+            <h2 class="text-4xl md:text-5xl font-extrabold mt-3">AI Laboratoř & Hry</h2>
+            <p class="text-gray-400 mt-4">Všechny projekty v této sekci jsou plně interaktivní, postavené s AI a spustitelné přímo v prohlížeči. Vyzkoušej si mou práci hned!</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Hra (Zabírá 2 sloupce na velkých displejích pro dobré hraní) -->
+            <div class="lg:col-span-2 glass p-6 md:p-8 rounded-2xl flex flex-col justify-between border-purple-500/30">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs text-purple-400 font-bold uppercase">
+                                Hra č. 1: Cyber Catch!
+                            </span>
+                            <h3 class="text-2xl font-bold mt-2">Chytej AI data</h3>
+                            <p class="text-sm text-gray-400 mt-1">Otestuj svůj postřeh a chytej padající neonové body do košíku!</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-500 block">Nejvyšší skóre</span>
+                            <span id="high-score" class="text-lg font-bold text-cyan-400">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Samotné herní rozhraní -->
+                    <div class="relative w-full h-[320px] bg-[#080914] rounded-xl overflow-hidden border border-white/5 flex items-center justify-center">
+                        <canvas id="gameCanvas" width="500" height="320" class="w-full h-full max-w-[500px] hidden"></canvas>
+                        
+                        <!-- Úvodní obrazovka hry -->
+                        <div id="game-intro" class="text-center p-6 z-10">
+                            <i class="fa-solid fa-gamepad text-5xl text-purple-500 mb-4 animate-bounce"></i>
+                            <h4 class="text-xl font-bold">Cyber Catch!</h4>
+                            <p class="text-xs text-gray-400 mt-2 max-w-xs mx-auto">
+                                Pohybuj košíkem pomocí šipek (doleva/doprava) na klávesnici nebo dotykem po stranách obrazovky na mobilu a chytej fialové body. Vyhýbej se červeným chybám!
+                            </p>
+                            <button onclick="startGame()" class="mt-6 px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-xl text-sm font-extrabold uppercase transition shadow-lg shadow-purple-600/30">
+                                Spustit hru
+                            </button>
+                        </div>
+
+                        <!-- Obrazovka Konec hry -->
+                        <div id="game-over" class="hidden text-center p-6 z-10 absolute inset-0 bg-black/80 flex flex-col justify-center items-center">
+                            <i class="fa-solid fa-circle-exclamation text-5xl text-pink-500 mb-4"></i>
+                            <h4 class="text-2xl font-extrabold text-pink-500">Konec hry</h4>
+                            <p class="text-gray-300 mt-2">Tvoje skóre: <span id="final-score" class="font-bold text-white">0</span></p>
+                            <button onclick="startGame()" class="mt-6 px-6 py-3 bg-white text-black hover:bg-gray-200 rounded-xl text-sm font-extrabold uppercase transition">
+                                Hrát znovu
+                            </button>
+                        </div>
+
+                        <!-- Skóre během hry -->
+                        <div id="game-hud" class="absolute top-4 left-4 hidden z-10 text-xs font-bold text-purple-300 uppercase bg-black/40 px-3 py-1.5 rounded-lg border border-white/5">
+                            Skóre: <span id="current-score" class="text-white text-sm ml-1">0</span>
+                        </div>
+                        <div id="game-lives" class="absolute top-4 right-4 hidden z-10 text-xs font-bold text-pink-300 uppercase bg-black/40 px-3 py-1.5 rounded-lg border border-white/5">
+                            Životy: <span id="current-lives" class="text-white text-sm ml-1">3</span>
+                        </div>
+
+                        <!-- Dotykové ovládání pro mobily -->
+                        <div id="mobile-controls" class="absolute bottom-2 inset-x-2 hidden justify-between z-10 opacity-70">
+                            <button id="btn-left" class="w-16 h-14 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <button id="btn-right" class="w-16 h-14 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                    <span><i class="fa-solid fa-clock mr-1"></i> Vyrobeno za 10 minut s AI</span>
+                    <span class="flex gap-4">
+                        <span><i class="fa-solid fa-keyboard mr-1"></i> Šipky ← / →</span>
+                        <span><i class="fa-solid fa-mobile-screen mr-1"></i> Klepni na obrazovku</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Popis co přibude a možnosti -->
+            <div class="glass p-6 md:p-8 rounded-2xl flex flex-col justify-between border-cyan-500/30">
+                <div class="space-y-6">
+                    <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-400 font-bold uppercase">
+                        Již brzy
+                    </span>
+                    <h3 class="text-2xl font-bold">Co bude dál v AI Labu?</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Tato sekce se neustále rozrůstá. Brzy sem přidám další interaktivní kousky, které tvořím a ladím:
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                            <span><strong>AI Kalkulačka ROI videoreklamy</strong> – spočítej si návratnost kampaní na základě zhlédnutí a konverzí.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-purple-400 mt-1"></i>
+                            <span><strong>Pixel-Art Editor</strong> – odlehčená retro mini-hra na tvorbu vlastní 8-bitové grafiky.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-pink-400 mt-1"></i>
+                            <span><strong>Interactive SEO Checker</strong> – rychlá simulace, co všechno chybí tvému webu pro vyhledávače.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-white/5 mt-6">
+                    <a href="#kontakt" class="block text-center py-3 rounded-xl bg-white/5 hover:bg-white/10 transition text-sm font-bold border border-white/10">
+                        Chceš vlastní hru nebo appku?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekce AI Deník Pokroku -->
+    <section id="denik" class="px-6 py-20 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Moje cesta s AI</span>
+            <h2 class="text-4xl md:text-5xl font-extrabold mt-3">Můj AI pokrok & učení</h2>
+            <p class="text-gray-400 mt-4">Pravidelně sdílím svůj progres v experimentování s nejnovějšími AI technologiemi, weby, videem a generováním obsahu.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Příspěvek 1 -->
+            <div class="glass p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <span class="text-xs text-purple-400 font-semibold uppercase tracking-wider">Úvaha & Praxe</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3">Jak jsem vytvořil svůj první AI Lab</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Pojďte se mnou pod pokličku toho, jak vznikala tato sekce na webu. Jak jsem pomocí promptování a testování oživil retro hru během deseti minut a jaké mouchy jsem musel s AI vyladit.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-500 pt-4 border-t border-white/5">
+                    <span>28. listopadu 2026</span>
+                    <span class="px-2 py-1 rounded bg-white/5 text-gray-300">5 min čtení</span>
+                </div>
+            </div>
+            <!-- Příspěvek 2 -->
+            <div class="glass p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <span class="text-xs text-pink-400 font-semibold uppercase tracking-wider">Video & Marketing</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3">AI nástroje pro střih a tvorbu showreelů</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Využití umělé inteligence pro generování titulků, automatický střih podle rytmu hudby a odstraňování ruchů v audiu. Které nástroje mi šetří hodiny práce a které jsou jen drahá hračka?
+                    </p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-500 pt-4 border-t border-white/5">
+                    <span>24. listopadu 2026</span>
+                    <span class="px-2 py-1 rounded bg-white/5 text-gray-300">4 min čtení</span>
+                </div>
+            </div>
+            <!-- Příspěvek 3 -->
+            <div class="glass p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <span class="text-xs text-cyan-400 font-semibold uppercase tracking-wider">SEO & Kód</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3">Optimalizace webu generovaného AI</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Když vám AI vygeneruje web, jak ho dostat na první stránku v Google vyhledávači? Praktický průvodce rychlostí, sémantikou, metadata tagy a SEO základy pro weby stavěné za asistence AI.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-500 pt-4 border-t border-white/5">
+                    <span>18. listopadu 2026</span>
+                    <span class="px-2 py-1 rounded bg-white/5 text-gray-300">6 min čtení</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekce Kontakt -->
+    <section id="kontakt" class="px-6 py-24 md:px-12 max-w-7xl mx-auto">
+        <div class="relative rounded-3xl glass p-8 md:p-16 border-purple-500/20 overflow-hidden">
+            <div class="absolute top-0 right-0 w-80 h-80 aurora-1 -z-10 opacity-70 pointer-events-none"></div>
+            
+            <div class="max-w-3xl mx-auto text-center space-y-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Spolupráce</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">Máš nápad na projekt? <br>Pojďme ho oživit.</h2>
+                <p class="text-gray-400 text-lg font-light leading-relaxed">
+                    Ať už potřebuješ naprogramovat interaktivní web, vytvořit hru, nastavit funkční marketing, vytvořit a sestříhat videa nebo navrhnout kompletní digitální strategii, jsem tu pro tebe.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center pt-4">
+                    <a href="mailto:david@zmuda.cz" class="px-8 py-4 bg-white text-black font-extrabold rounded-xl hover:bg-gray-100 transition shadow-lg inline-flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-lg"></i> david@zmuda.cz
+                    </a>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 rounded-xl glass hover:bg-white/10 flex items-center justify-center text-lg text-gray-300 hover:text-white transition">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-xl glass hover:bg-white/10 flex items-center justify-center text-lg text-gray-300 hover:text-white transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-xl glass hover:bg-white/10 flex items-center justify-center text-lg text-gray-300 hover:text-white transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patička -->
+    <footer class="border-t border-white/5 py-12 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 gap-6">
+        <div>
+            <p class="font-bold text-gray-400 uppercase tracking-widest">DAVID ZMUDA</p>
+            <p class="mt-2 text-xs">All-in-One Digital & AI Expert</p>
+        </div>
+        <p>© 2026 David Zmuda. Všechna práva vyhrazena. Vytvořeno s AI.</p>
+    </footer>
+
+    <!-- KÓD A LOGIKA PRO HRU "CYBER CATCH!" -->
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const intro = document.getElementById('game-intro');
+        const gameOverScreen = document.getElementById('game-over');
+        const hud = document.getElementById('game-hud');
+        const livesHud = document.getElementById('game-lives');
+        const currentScoreSpan = document.getElementById('current-score');
+        const currentLivesSpan = document.getElementById('current-lives');
+        const finalScoreSpan = document.getElementById('final-score');
+        const highScoreSpan = document.getElementById('high-score');
+        const mobileControls = document.getElementById('mobile-controls');
+
+        let score = 0;
+        let highScore = localStorage.getItem('cyber_catch_high') || 0;
+        let lives = 3;
+        let gameActive = false;
+        let animationId;
+
+        highScoreSpan.innerText = highScore;
+
+        // Parametry hry
+        const basket = {
+            x: canvas.width / 2 - 40,
+            y: canvas.height - 30,
+            width: 80,
+            height: 15,
+            speed: 7,
+            color: '#a855f7' // fialová
+        };
+
+        let items = [];
+        const itemTypes = {
+            GOOD: { color: '#06b6d4', size: 10, speedMultiplier: 1.2, value: 10, bad: false }, // tyrkysová (AI data)
+            BAD: { color: '#ec4899', size: 10, speedMultiplier: 1.4, value: -5, bad: true } // růžová (chyba/glitch)
+        };
+
+        // Ovládání
+        let rightPressed = false;
+        let leftPressed = false;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Right') rightPressed = true;
+            if (e.key === 'ArrowLeft' || e.key === 'Left') leftPressed = false;
+        });
+
+        document.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Right') rightPressed = false;
+            if (e.key === 'ArrowLeft' || e.key === 'Left') leftPressed = false;
+        });
+
+        // Mobilní dotykové ovládání
+        const btnLeft = document.getElementById('btn-left');
+        const btnRight = document.getElementById('btn-right');
+
+        // Podpora pro dotyky
+        btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); leftPressed = true; });
+        btnLeft.addEventListener('touchend', () => { leftPressed = false; });
+        btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); rightPressed = true; });
+        btnRight.addEventListener('touchend', () => { rightPressed = false; });
+
+        // Klikání myší
+        btnLeft.addEventListener('mousedown', () => { leftPressed = true; });
+        btnLeft.addEventListener('mouseup', () => { leftPressed = false; });
+        btnRight.addEventListener('mousedown', () => { rightPressed = true; });
+        btnRight.addEventListener('mouseup', () => { rightPressed = false; });
+
+        function checkMobile() {
+            if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+                mobileControls.classList.remove('hidden');
+                mobileControls.classList.add('flex');
+            } else {
+                mobileControls.classList.add('hidden');
+                mobileControls.classList.remove('flex');
+            }
+        }
+
+        function startGame() {
+            score = 0;
+            lives = 3;
+            items = [];
+            basket.x = canvas.width / 2 - basket.width / 2;
+            gameActive = true;
+
+            intro.classList.add('hidden');
+            gameOverScreen.classList.add('hidden');
+            canvas.classList.remove('hidden');
+            hud.classList.remove('hidden');
+            livesHud.classList.remove('hidden');
+            currentScoreSpan.innerText = score;
+            currentLivesSpan.innerText = lives;
+
+            checkMobile();
+            
+            // Zrušit předchozí animaci pokud běžela
+            if (animationId) cancelAnimationFrame(animationId);
+            gameLoop();
+        }
+
+        function spawnItem() {
+            if (Math.random() < 0.03) {
+                const type = Math.random() < 0.75 ? itemTypes.GOOD : itemTypes.BAD;
+                items.push({
+                    x: Math.random() * (canvas.width - 20) + 10,
+                    y: 0,
+                    speed: (Math.random() * 2 + 1.5) * type.speedMultiplier,
+                    type: type
+                });
+            }
+        }
+
+        function update() {
+            // Pohyb košíku
+            if (rightPressed && basket.x < canvas.width - basket.width) basket.x += basket.speed;
+            if (leftPressed && basket.x > 0) basket.x -= basket.speed;
+
+            // Spawnování a pohyb objektů
+            spawnItem();
+
+            for (let i = items.length - 1; i >= 0; i--) {
+                const item = items[i];
+                item.y += item.speed;
+
+                // Detekce kolize s košíkem
+                if (item.y + item.type.size >= basket.y && 
+                    item.x + item.type.size >= basket.x && 
+                    item.x - item.type.size <= basket.x + basket.width) {
+                    
+                    if (item.type.bad) {
+                        lives--;
+                        currentLivesSpan.innerText = lives;
+                        if (lives <= 0) {
+                            endGame();
+                            return;
+                        }
+                    } else {
+                        score += item.type.value;
+                        currentScoreSpan.innerText = score;
+                    }
+                    items.splice(i, 1);
+                    continue;
+                }
+
+                // Odpadnutí zespodu canvasu
+                if (item.y > canvas.height) {
+                    if (!item.type.bad) {
+                        // Nezasažení dobrého bodu vezme život
+                        lives--;
+                        currentLivesSpan.innerText = lives;
+                        if (lives <= 0) {
+                            endGame();
+                            return;
+                        }
+                    }
+                    items.splice(i, 1);
+                }
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Vykreslení košíku s neonovou září
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = basket.color;
+            ctx.fillStyle = basket.color;
+            ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+
+            // Vykreslení padajících předmětů
+            items.forEach(item => {
+                ctx.shadowColor = item.type.color;
+                ctx.fillStyle = item.type.color;
+                ctx.beginPath();
+                ctx.arc(item.x, item.y, item.type.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Vypnout záři pro další vykreslování
+            ctx.shadowBlur = 0;
+        }
+
+        function gameLoop() {
+            if (!gameActive) return;
+            update();
+            draw();
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        function endGame() {
+            gameActive = false;
+            canvas.classList.add('hidden');
+            hud.classList.add('hidden');
+            livesHud.classList.add('hidden');
+            mobileControls.classList.add('hidden');
+            gameOverScreen.classList.remove('hidden');
+            finalScoreSpan.innerText = score;
+
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('cyber_catch_high', highScore);
+                highScoreSpan.innerText = highScore;
+            }
+        }
+    </script>
+</body>
 </html>
